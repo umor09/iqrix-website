@@ -23,6 +23,7 @@ assets/js/main.js          Menu, dropdown, reveal animation, contact form
 assets/img/                Logo and images
 tools/build.py             Syncs partials into pages and regenerates sitemap.xml
 tools/responsive_check.py  Playwright responsive / functional test
+tools/package.py           Builds the production zip in dist/
 robots.txt, sitemap.xml, site.webmanifest
 ```
 
@@ -89,6 +90,17 @@ python tools/responsive_check.py http://127.0.0.1:8765 screenshots   # terminal 
 - [ ] Social profile links in `partials/footer.html` (currently `#`)
 - [ ] Add product screenshots to `assets/img/`
 - [ ] Configure the web server to serve `404.html` for missing pages (see below)
+
+## Production zip
+
+```bash
+python tools/package.py
+```
+
+This creates `dist/iqrix-website-<date>.zip` with only the public files (pages, assets,
+robots.txt, sitemap.xml, site.webmanifest) plus an Apache `.htaccess`. The `.htaccess` sets up
+HTTPS redirect, `www` to bare domain, the 404 page, gzip, caching and security headers.
+Upload and extract its contents into the web root (e.g. `public_html/`).
 
 ## Deployment (nginx example)
 
