@@ -21,6 +21,7 @@ assets/css/style.css       All styles (design tokens in :root)
 assets/js/main.js          Menu, dropdown, reveal animation, contact form
 assets/img/                Logo and images
 tools/build.py             Syncs partials into pages and regenerates sitemap.xml
+tools/responsive_check.py  Playwright responsive / functional test
 robots.txt, sitemap.xml, site.webmanifest
 ```
 
@@ -53,6 +54,18 @@ Pages use root-relative paths (`/assets/...`), so serve the folder instead of op
 ```bash
 python -m http.server 8000
 # open http://localhost:8000
+```
+
+## Responsive test (Playwright)
+
+`tools/responsive_check.py` opens every page at 8 screen widths (320 to 1920 px) in Chrome
+and checks for sideways scrolling, off-screen elements, broken links and assets, console
+errors, the mobile menu, the desktop dropdown, the contact form and SEO tags.
+
+```bash
+pip install playwright
+python -m http.server 8765                       # terminal 1, in this folder
+python tools/responsive_check.py http://127.0.0.1:8765 screenshots   # terminal 2
 ```
 
 ## SEO checklist (already in place)

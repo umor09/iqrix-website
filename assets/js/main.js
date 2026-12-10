@@ -54,13 +54,22 @@
   if ("IntersectionObserver" in window) {
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
-        if (entry.isIntersecting) {
+        // Also reveal anything already scrolled past (fast scroll, End key,
+        // anchor jumps) so no content is ever left invisible.
+        if (entry.isIntersecting || entry.boundingClientRect.top < 0) {
           entry.target.classList.add("is-visible");
           io.unobserve(entry.target);
         }
       });
     }, { rootMargin: "0px 0px -60px 0px" });
     reveals.forEach(function (el) { io.observe(el); });
+    // Safety net: whatever happens, show everything after a short delay once
+    // the visitor reaches the end of the page.
+    window.addEventListener("scroll", function () {
+      if (window.innerHeight + window.scrollY >= document.body.scrollHeight - 4) {
+        reveals.forEach(function (el) { el.classList.add("is-visible"); });
+      }
+    }, { passive: true });
   } else {
     reveals.forEach(function (el) { el.classList.add("is-visible"); });
   }
