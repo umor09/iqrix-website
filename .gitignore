@@ -1,0 +1,18 @@
+# IDE and editor files
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Build / dependencies (for the future dynamic version)
+node_modules/
+dist/
+build/
+target/
+__pycache__/
+*.log
+
+# Local environment
+.env
+.env.*

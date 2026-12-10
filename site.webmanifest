@@ -1,0 +1,11 @@
+{
+  "name": "iQrix Solutions",
+  "short_name": "iQrix",
+  "start_url": "/",
+  "display": "browser",
+  "background_color": "#ffffff",
+  "theme_color": "#0e1014",
+  "icons": [
+    { "src": "/assets/img/iqrix-logo.jpg", "sizes": "1200x1200", "type": "image/jpeg" }
+  ]
+}
