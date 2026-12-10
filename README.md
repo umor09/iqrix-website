@@ -10,6 +10,7 @@ structured so it can later move to a dynamic (server-rendered) site.
 
 ```
 index.html                 Home
+preview.bat                Double-click to preview locally (Windows)
 solutions/index.html       All solutions          -> /solutions/
 solutions/<product>/       One page per product   -> /solutions/restozen/, /zentopos/, /pha/, /al-shifa/, /hms/
 about/index.html           About                  -> /about/
@@ -49,7 +50,10 @@ active menu item and rewrites `sitemap.xml`.
 
 ## Run locally
 
-Pages use root-relative paths (`/assets/...`), so serve the folder instead of opening files directly:
+**Windows: double-click `preview.bat`.** It starts a local server and opens http://localhost:8000.
+
+Opening `index.html` directly (`file:///...`) will **not** work. Pages use root-relative paths
+(`/assets/...`, `/solutions/...`), which is correct for the live server but not for files on disk. Or run:
 
 ```bash
 python -m http.server 8000
