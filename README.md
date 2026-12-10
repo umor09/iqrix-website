@@ -79,8 +79,8 @@ python tools/responsive_check.py http://127.0.0.1:8765 screenshots   # terminal 
 
 ## Before going live
 
-- [ ] Set the real domain: `SITE_URL` in `tools/build.py`, then search and replace `https://iqrix.com` across all pages and `robots.txt`
-- [ ] Real phone number in `partials/footer.html` and `contact/index.html` (currently `+880 0000-000000`)
+- [x] Domain: `https://iqrix.com` (to change it, edit `SITE_URL` in `tools/build.py`, then replace it across all pages and `robots.txt`)
+- [x] Phone: +880 1540355519
 - [ ] Confirm email `info@iqrix.com` and the office address
 - [ ] Social profile links in `partials/footer.html` (currently `#`)
 - [ ] Add product screenshots to `assets/img/`
